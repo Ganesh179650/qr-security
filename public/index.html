@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>QR Security Scanner</title>
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <meta name="theme-color" content="#0b1220" />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app">
+      <header class="header">
+        <div class="title">
+          <h1>QR Security Scanner</h1>
+          <p>Scan a QR code here first. Get an alert before opening any risky link.</p>
+        </div>
+        <div class="actions">
+          <button id="installBtn" class="btn btn-secondary" hidden>Install App</button>
+        </div>
+      </header>
+
+      <main class="main">
+        <section class="card">
+          <div class="card-header">
+            <h2>Camera Scan</h2>
+            <div class="row">
+              <button id="startBtn" class="btn btn-primary">Start Camera</button>
+              <button id="stopBtn" class="btn" disabled>Stop</button>
+              <button id="rescanBtn" class="btn" disabled>Rescan</button>
+            </div>
+          </div>
+
+          <div class="camera-wrap">
+            <video id="video" playsinline muted></video>
+            <div class="camera-overlay">
+              <div class="scan-box"></div>
+              <div id="cameraStatus" class="camera-status">Camera is off</div>
+            </div>
+          </div>
+
+          <canvas id="canvas" class="hidden"></canvas>
+
+          <div class="divider"></div>
+
+          <div class="row">
+            <label class="file">
+              <input id="fileInput" type="file" accept="image/*" />
+              <span class="btn">Scan from Image</span>
+            </label>
+            <button id="clearBtn" class="btn">Clear Result</button>
+          </div>
+        </section>
+
+        <section class="card">
+          <div class="card-header">
+            <h2>Result</h2>
+            <div class="row">
+              <button id="copyBtn" class="btn" disabled>Copy</button>
+              <button id="openBtn" class="btn btn-primary" disabled>Open Link</button>
+            </div>
+          </div>
+
+          <div id="alert" class="alert alert-neutral">
+            <div class="alert-title" id="alertTitle">No scan yet</div>
+            <div class="alert-body" id="alertBody">Start the camera or upload an image.</div>
+          </div>
+
+          <div class="result">
+            <div class="kv">
+              <div class="k">Detected Type</div>
+              <div class="v" id="detectedType">—</div>
+            </div>
+            <div class="kv">
+              <div class="k">Risk</div>
+              <div class="v" id="risk">—</div>
+            </div>
+            <div class="kv">
+              <div class="k">Raw Data</div>
+              <pre class="code" id="raw">—</pre>
+            </div>
+            <div class="kv">
+              <div class="k">Flags</div>
+              <ul class="flags" id="flags">
+                <li class="muted">—</li>
+              </ul>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <p>
+          Tip: If the result shows <strong>Dangerous</strong> or <strong>Critical</strong>, do not open it.
+          This tool analyzes patterns locally in your browser.
+        </p>
+      </footer>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
